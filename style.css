@@ -1,15 +1,83 @@
-body{
+body {
     margin: 0%;
     padding: 0px;
 }
 
-.Shop{
+* {
+    box-sizing: border-box;
+    margin: 0%;
+    padding: 0%;
+}
+
+#Shop {
     background-color: beige;
     height: 100vh;
     align-items: end;
     display: flex;
 }
 
-.Shop img{
+#Shop img {
     width: 100%;
 }
+
+
+#lableStore,
+#lableBagpack {
+    background-color: orange;
+    height: 30px;
+    width: 100px;
+    position: absolute;
+    top: 0px;
+    left: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 250ms;
+}
+
+#lableBagpack {
+    background-color: rgb(132, 255, 83);
+    left: 220px;
+}
+
+#lableStore:hover {
+    transform: scale(1.1);
+}
+
+#lableBagpack:hover {
+    transform: scale(1.1);
+}
+
+
+#Store {
+    background-color: orangered;
+    height: 100vh;
+    width: 100vw;
+    position: absolute;
+    top: 0px;
+
+}
+
+
+#StoreCards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+    gap: 50px;
+    padding: 50px;
+}
+
+
+.StoreCard{
+    height: 250px;
+    width: 200px;
+    padding: 10px;
+    background-color: rgba(214, 196, 190, 0.336);
+}
+
+.StoreCard img{
+    width: 100%;
+    height: 80%;
+    padding: 20px;
+}
+
