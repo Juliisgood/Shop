@@ -60,6 +60,15 @@ function LoadItemCard() {
 }
 
 
+function OpenStore() {
+    const lableStore = document.getElementById('lableStore')
+    const Store = document.getElementById('Store')
+    lableStore.addEventListener('click', (event) => {
+        Store.style.display = 'block'
+    })
+
+}
+
 function StoreClose() {
     const StoreClose = document.getElementById('StoreClose')
     const Store = document.getElementById('Store')
@@ -88,7 +97,7 @@ function addToCard() {
 }
 
 
-
+OpenStore()
 StoreClose()
 LoadItemCard()
 addToCard()

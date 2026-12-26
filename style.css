@@ -56,7 +56,16 @@ body {
     width: 100vw;
     position: absolute;
     top: 0px;
+    display: flex;
+    justify-content: space-between;
+     font-family: "Comic Relief", system-ui;
+    /* font-size: 20px; */
+    /* color: brown; */
 
+}
+
+#Store-Top {
+    width: 70%;
 }
 
 
@@ -68,21 +77,34 @@ body {
 }
 
 
-.StoreCard{
+.StoreCard {
     height: 250px;
     width: 200px;
     padding: 10px;
     background-color: rgb(231, 231, 231)
 }
 
-.StoreCard img{
+.StoreCard img {
     width: 100%;
     height: 80%;
     padding: 20px;
 }
 
 
-.ItemQte{
+.ItemQte {
     display: none;
     gap: 10px;
+}
+
+#StoreClose {
+    background-color: red;
+    padding: 10px;
+    color: white;
+    border: none;
+}
+
+
+#StoreCart {
+    width: 30%;
+    background-color: bisque;
 }

@@ -6,29 +6,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Shop</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Jersey+15&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
     <div id="Shop">
         <div id="lableStore">
             <p>Samazon</p>
         </div>
-         <div id="lableBagpack">
+        <div id="lableBagpack">
             <p>Bagpack</p>
         </div>
         <img src="./assest/ShopV2.png" alt="">
     </div>
 
     <div id="Store">
-        <div id="StoreCards">
+        <div id="Store-Top">
+            <div id="StoreCards">
+            </div>
+            <button id="StoreClose">Close</button>
         </div>
-        <div id="ItemQte">
-            <p>←</p>
-            <p>Number</p>
-            <p>→</p>
-        </div>
-        <button id="StoreClose" >Close</button>
+
+
+        <div id="StoreCart">Cart</div>
     </div>
 
 </body>
-<script type="module" src="./script.js"></script>
+<script type="module" src="./store.js"></script>
+
 </html>
