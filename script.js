@@ -4,58 +4,78 @@ import storeData from "./storeData.js"
 
 
 
+
+
 const StoreCardContainer = document.getElementById('StoreCards')
 
+function LoadItemCard() {
+
+    for (let i = 0; i < storeData.length; i++) {
+
+        // Created card html
+        const newCard = document.createElement('div')
+        const newCardItemName = document.createElement('h3')
+        const NewCardItemImage = document.createElement('img')
+        newCard.classList = 'StoreCard'
+
+        // fetching the data from storeData
+        newCardItemName.textContent = storeData[i].name
+        NewCardItemImage.src = storeData[i].img
+
+        // Adding data HTML into parent div
+        StoreCardContainer.append(newCard)
+        newCard.append(NewCardItemImage)
+        newCard.append(newCardItemName)
+
+        // created add to cart button
+        const newItemCartButton = document.createElement('button')
+        newItemCartButton.classList = 'StoreAddtoCard'
+        newItemCartButton.textContent = 'add to cart'
+
+        // adding into card
+        newCard.append(newItemCartButton)
 
 
 
-for (let i = 0; i < storeData.length; i++) {
+        // created Qte HTML
+        const newItemQte = document.createElement('div')
+        const newItemQteLeft = document.createElement('p')
+        const newItemQteMiddle = document.createElement('p')
+        const newItemQteRight = document.createElement('p')
 
-    const newCard = document.createElement('div')
-    const newCardItemName = document.createElement('h3')
-    const NewCardItemImage = document.createElement('img')
-    newCard.classList = 'StoreCard'
+        // added content into Qte html
+        newItemQteLeft.textContent = '←'
+        newItemQteRight.textContent = '→'
+        newItemQte.classList = 'ItemQte'
 
-    newCardItemName.textContent = storeData[i].name
-    NewCardItemImage.src = storeData[i].img
-    StoreCardContainer.append(newCard)
-
-
-
-    newCard.append(NewCardItemImage)
-    newCard.append(newCardItemName)
-
-    const newItemCartButton = document.createElement('button')
-    newItemCartButton.textContent = 'add to cart'
-
-    newCard.append(newItemCartButton)
-
-    
-
-
-    const newItemQte = document.createElement('div')
-    const newItemQteLeft = document.createElement('p')
-    const newItemQteMiddle = document.createElement('p')
-    const newItemQteRight = document.createElement('p')
-
-
-    newItemQteLeft.textContent = '←'
-    newItemQteRight.textContent = '→'
-    newItemQte.classList = 'ItemQte'
-
-    newCard.append(newItemQte)
-    newItemQte.append(newItemQteLeft)
-    newItemQte.append(newItemQteRight)
+        // adding Qte into the card div
+        newCard.append(newItemQte)
+        newItemQte.append(newItemQteLeft)
+        newItemQte.append(newItemQteRight)
 
 
 
 
+    }
 }
+
+LoadItemCard()
+
 
 
 
 function addToCard() {
-    
+    const GetStoreAddToCartButton = document.getElementsByClassName('StoreAddtoCard')
+
+    for (let i = 0; i < GetStoreAddToCartButton.length; i++) {
+        GetStoreAddToCartButton[i].addEventListener('click', (event) => {
+            console.log('clicks')
+        })
+
+    }
+
 }
+
+addToCard()
 
 
