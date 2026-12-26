@@ -59,7 +59,18 @@ function LoadItemCard() {
     }
 }
 
-LoadItemCard()
+
+function StoreClose() {
+    const StoreClose = document.getElementById('StoreClose')
+    const Store = document.getElementById('Store')
+    StoreClose.addEventListener('click', (event) => (
+        Store.style.display = 'none'
+    ))
+
+
+}
+
+
 
 
 
@@ -67,15 +78,19 @@ LoadItemCard()
 function addToCard() {
     const GetStoreAddToCartButton = document.getElementsByClassName('StoreAddtoCard')
 
-    for (let i = 0; i < GetStoreAddToCartButton.length; i++) {
+    for (let i = 0; i < storeData.length; i++) {
         GetStoreAddToCartButton[i].addEventListener('click', (event) => {
-            console.log('clicks')
+            console.log(storeData[i])
         })
 
     }
 
 }
 
+
+
+StoreClose()
+LoadItemCard()
 addToCard()
 
 
