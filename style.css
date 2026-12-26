@@ -51,7 +51,7 @@ body {
 
 
 #Store {
-    background-color: orangered;
+    background-color: white;
     height: 100vh;
     width: 100vw;
     position: absolute;
@@ -72,7 +72,7 @@ body {
     height: 250px;
     width: 200px;
     padding: 10px;
-    background-color: rgba(214, 196, 190, 0.336);
+    background-color: rgb(231, 231, 231)
 }
 
 .StoreCard img{
@@ -81,3 +81,8 @@ body {
     padding: 20px;
 }
 
+
+.ItemQte{
+    display: none;
+    gap: 10px;
+}
