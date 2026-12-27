@@ -63,10 +63,23 @@ function LoadItemCard() {
 
         const cartCardPrice = document.getElementsByClassName('cartCardPrice')
 
+        
+
 
         newItemQteRight.addEventListener('click', (event) => {
             qte++
-            cartCardPrice[i].textContent *= qte
+            cartCardPrice[i].textContent = storeData[i].price * qte
+            newItemQteMiddle.textContent = qte
+        })
+
+
+        newItemQteLeft.addEventListener('click', (event) => {
+
+            if (qte > 1) {
+                qte = qte - 1 
+            }
+
+            cartCardPrice[i].textContent = storeData[i].price * qte
             newItemQteMiddle.textContent = qte
         })
 
