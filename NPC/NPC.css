@@ -1,0 +1,10 @@
+#NPC{
+    position: absolute;
+    height: 400px;
+    left: 40%;
+    bottom: 400px;
+}
+
+#NPC img{
+    height: 100%;
+}
