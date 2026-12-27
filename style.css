@@ -56,7 +56,7 @@ body {
     width: 100vw;
     position: absolute;
     top: 0px;
-    display: flex;
+    display: none;
     justify-content: space-between;
      font-family: "Comic Relief", system-ui;
     /* font-size: 20px; */
@@ -107,4 +107,22 @@ body {
 #StoreCart {
     width: 30%;
     background-color: bisque;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+#cartCards{
+    height: 50px;
+    display: flex;
+    background-color: wheat;
+    
+}
+
+
+#cartCards img{
+    height: 100%;
+    padding: 10px;
 }
