@@ -50,6 +50,25 @@ body {
 }
 
 
+#showArrowRight{
+    position: absolute;
+    right: 0px;
+    background-color: rgba(165, 42, 42, 0.103);
+    height: 60px;
+    top: 30%;
+    padding: 10px;
+    cursor: pointer;
+    transition: 250ms;
+}
+
+#showArrowRight img{
+    height: 100%;
+}
+
+#showArrowRight:hover{
+  background-color: rgba(165, 42, 42, 0.582);  
+}
+
 #Store {
     background-color: white;
     height: 100vh;
