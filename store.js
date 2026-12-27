@@ -69,9 +69,11 @@ function OpenStore() {
 
 }
 
-function StoreClose() {
+function StoreClosefunc() {
+
     const StoreClose = document.getElementById('StoreClose')
     const Store = document.getElementById('Store')
+
     StoreClose.addEventListener('click', (event) => (
         Store.style.display = 'none'
     ))
@@ -86,10 +88,32 @@ function StoreClose() {
 
 function addToCard() {
     const GetStoreAddToCartButton = document.getElementsByClassName('StoreAddtoCard')
+    const StoreCart = document.getElementById('StoreCart')
 
     for (let i = 0; i < storeData.length; i++) {
+
         GetStoreAddToCartButton[i].addEventListener('click', (event) => {
-            console.log(storeData[i])
+           
+
+
+
+            const cartCard = document.createElement('div')
+            cartCard.classList = 'cartCards'
+
+            const cartCardImg = document.createElement('img')
+            const cartCardTitle = document.createElement('h3')
+
+            cartCardImg.src = storeData[i].img
+            cartCardTitle.textContent = storeData[i].name
+            
+            StoreCart.append(cartCard)
+            cartCard.append(cartCardImg)
+            cartCard.append(cartCardTitle)
+
+
+
+
+
         })
 
     }
@@ -98,7 +122,7 @@ function addToCard() {
 
 
 OpenStore()
-StoreClose()
+StoreClosefunc()
 LoadItemCard()
 addToCard()
 
