@@ -126,9 +126,11 @@ function addToCard() {
             const cartCard = document.createElement('div')
             cartCard.id = 'cartCards'
 
+            const cartCardDetails = document.createElement('div')
             const cartCardImg = document.createElement('img')
             const cartCardTitle = document.createElement('h4')
             const cartCardPrice = document.createElement('p')
+
             cartCardPrice.classList = 'cartCardPrice'
 
 
@@ -136,10 +138,13 @@ function addToCard() {
             cartCardTitle.textContent = storeData[i].name
             cartCardPrice.textContent = storeData[i].price
 
+
+
             StoreCart.append(cartCard)
             cartCard.append(cartCardImg)
-            cartCard.append(cartCardTitle)
-            cartCard.append(cartCardPrice)
+            cartCard.append(cartCardDetails)
+            cartCardDetails.append(cartCardTitle)
+            cartCardDetails.append(cartCardPrice)
 
             GetStoreAddToCartButton[i].style.display = 'none'
             newCartItem[i].style.display = 'flex'
