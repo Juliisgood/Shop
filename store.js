@@ -109,7 +109,17 @@ function StoreClosefunc() {
 }
 
 
+function BuyNow() {
+    const cartBuy = document.createElement('button')
+    cartBuy.id = 'cartBuy'
+    cartBuy.textContent = 'Buy Now'
 
+    const StoreCart = document.getElementById('StoreCart')
+
+    StoreCart.append(cartBuy)
+
+
+}
 
 
 
@@ -155,6 +165,9 @@ function addToCard() {
 
 }
 
+
+
+BuyNow()
 OpenStore()
 StoreClosefunc()
 LoadItemCard()

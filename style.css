@@ -126,3 +126,10 @@ body {
     height: 100%;
     padding: 10px;
 }
+
+
+#cartBuy{
+    background-color: blueviolet;
+    padding: 10px;
+    color: white;   
+}
