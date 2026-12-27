@@ -9,7 +9,6 @@ import storeData from "./storeData.js"
 const StoreCardContainer = document.getElementById('StoreCards')
 
 
-
 function LoadItemCard() {
 
     for (let i = 0; i < storeData.length; i++) {
@@ -43,19 +42,31 @@ function LoadItemCard() {
 
         // created Qte HTML
         const newItemQte = document.createElement('div')
-        const newItemQteLeft = document.createElement('button')
-        const newItemQteMiddle = document.createElement('p')
-        const newItemQteRight = document.createElement('button')
-
-        let qte = 0
-        // added content into Qte html
-        newItemQteLeft.textContent = '←'
-        newItemQteRight.textContent = '→'
-        newItemQteMiddle.textContent = qte
         newItemQte.classList = 'ItemQte'
+
+
+        const newItemQteLeft = document.createElement('button')
+        newItemQteLeft.textContent = '←'
+
+
+        let qte = 1
+        const newItemQteMiddle = document.createElement('p')
+        newItemQteMiddle.textContent = qte
+
+
+        const newItemQteRight = document.createElement('button')
+        newItemQteRight.textContent = '→'
+
+
+
+        // added content into Qte html
+
+        const cartCardPrice = document.getElementsByClassName('cartCardPrice')
+
 
         newItemQteRight.addEventListener('click', (event) => {
             qte++
+            cartCardPrice[i].textContent *= qte
             newItemQteMiddle.textContent = qte
         })
 
@@ -65,7 +76,7 @@ function LoadItemCard() {
         newItemQte.append(newItemQteLeft)
         newItemQte.append(newItemQteMiddle)
         newItemQte.append(newItemQteRight)
-        
+
 
 
 
@@ -105,7 +116,8 @@ function StoreClosefunc() {
 function addToCard() {
     const GetStoreAddToCartButton = document.getElementsByClassName('StoreAddtoCard')
     const StoreCart = document.getElementById('StoreCart')
-    const newItemQte = document.getElementsByClassName('ItemQte')
+    const newCartItem = document.getElementsByClassName('ItemQte')
+
 
     for (let i = 0; i < storeData.length; i++) {
 
@@ -116,16 +128,21 @@ function addToCard() {
 
             const cartCardImg = document.createElement('img')
             const cartCardTitle = document.createElement('h4')
+            const cartCardPrice = document.createElement('p')
+            cartCardPrice.classList = 'cartCardPrice'
+
 
             cartCardImg.src = storeData[i].img
             cartCardTitle.textContent = storeData[i].name
+            cartCardPrice.textContent = storeData[i].price
 
             StoreCart.append(cartCard)
             cartCard.append(cartCardImg)
             cartCard.append(cartCardTitle)
+            cartCard.append(cartCardPrice)
 
             GetStoreAddToCartButton[i].style.display = 'none'
-            newItemQte[i].style.display = 'flex'
+            newCartItem[i].style.display = 'flex'
 
         })
 
