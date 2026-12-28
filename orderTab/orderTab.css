@@ -32,3 +32,20 @@
     background-color: rgb(255, 255, 255);
     border-radius: 20px;
 }
+
+
+#orderTabContent{
+    position: fixed;
+    left: 50px;
+    top: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: calc(100% - 100px);
+}
+
+#orderTabContentCard{
+    background-color: rgb(255, 127, 127);
+    padding: 10px;
+    width: 100%;
+}
