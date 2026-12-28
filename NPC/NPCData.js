@@ -1,11 +1,10 @@
 
 
-
 const NPCData = [
     {
         name: 'altaf',
         order: ['pizza', 'burger'],
-        dialogue: ['Is shakespeare really dead?'],
+        dialogue: ['Hear my soul speak: the very instant that I saw you, did my heart fly to your service.'],
         img: '../assest/NPC/shop-NPC-1.png'
     },
 

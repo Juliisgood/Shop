@@ -1,5 +1,6 @@
 {
   "dependencies": {
-    "dexie": "^4.4.7"
+    "dexie": "^4.4.7",
+    "typed.js": "^3.0.0"
   }
 }

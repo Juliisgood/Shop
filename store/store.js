@@ -1,11 +1,6 @@
 import storeData from "./storeData.js"
 
 
-
-
-
-
-
 const StoreCardContainer = document.getElementById('StoreCards')
 
 
