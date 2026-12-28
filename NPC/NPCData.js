@@ -16,9 +16,9 @@ const NPCData = [
 
 
             {
-                say: 'Who cares, I can be shakespeare you want!',
+                say: 'Who cares, I can be shakespeare of yous nights!',
                 replies: [
-                    ['No thanks', 1],
+                    ['No thanks', 3],
                     ['What do want', 2],
                     ['Get off creap', 3],
                 ],
@@ -28,7 +28,7 @@ const NPCData = [
             {
                 say: 'Just give a burger, Your Majesty!',
                 replies: [
-                    ['Sure', 2],
+                    ['Sure', 4],
                     ['Get off creap', 3],
                 ],
             },

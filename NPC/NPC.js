@@ -1,7 +1,9 @@
-import Typed from "typed.js";
+import Typed from "https://cdn.jsdelivr.net/npm/typed.js@2.1.0/+esm";
 import NPCData from "./NPCData.js";
 
-const NPCLevel = 0
+let NPCLevel = 0
+let typed
+
 
 function LoadNPC() {
 
@@ -21,7 +23,14 @@ function LoadDialogue(step) {
     const dialogue = NPCData[NPCLevel].dialogue[step]
     const replies = document.getElementById('dialogue-Options')
 
-    
+    replies.textContent =''
+
+
+
+    if(typed) {
+        typed.destroy()
+    }
+
 
     typed = new Typed('#dialogueText', {
         strings: [dialogue.say],
@@ -37,14 +46,21 @@ function LoadDialogue(step) {
                 console.log('wating for food')
             }
 
-            for (let i = 0; i < dialogue.replies.length; i++) {
-                const replyButton = document.createElement('button')
-                replyButton.textContent = dialogue.replies[0]
-                // replies.
+            if (dialogue.replies) {
+                for (let i = 0; i < dialogue.replies.length; i++) {
 
+                    const replyButton = document.createElement('button')
 
-                replies.append(replyButton)
+                    replyButton.textContent = dialogue.replies[i][0]
+                    
 
+                    replyButton.addEventListener('click', (event) => {
+                        LoadDialogue(dialogue.replies[i][1])
+                    })
+
+                    replies.append(replyButton)
+
+                }
             }
         }
     })
@@ -54,6 +70,15 @@ function LoadDialogue(step) {
 
 function NextNPC() {
     NPCLevel++
+    console.log(NPC + 'hey')
+    NPC.textContent = ''
+
+    if(NPCLevel < NPCData.length){
+        LoadNPC()
+    }else{
+        typed.destroy()
+    }
+
 }
 
 
