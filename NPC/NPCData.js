@@ -1,11 +1,54 @@
 
-
 const NPCData = [
     {
         name: 'altaf',
         order: ['pizza', 'burger'],
-        dialogue: ['Hear my soul speak: the very instant that I saw you, did my heart fly to your service.'],
-        img: '../assest/NPC/shop-NPC-1.png'
+        img: '../assest/NPC/shop-NPC-1.png',
+        dialogue: [
+            {
+                say: 'Hear my soul speak: the very instant that I saw you, did my heart fly to your service.',
+                replies: [
+                    ['Is shakespeare really dead?', 1],
+                    ['What do you want', 2],
+                    ['Get off creap', 3],
+                ],
+            },
+
+
+            {
+                say: 'Who cares, I can be shakespeare you want!',
+                replies: [
+                    ['No thanks', 1],
+                    ['What do want', 2],
+                    ['Get off creap', 3],
+                ],
+            },
+
+
+            {
+                say: 'Just give a burger, Your Majesty!',
+                replies: [
+                    ['Sure', 2],
+                    ['Get off creap', 3],
+                ],
+            },
+
+            {
+                say: 'FUck you.',
+                action:'leave',
+            },
+
+            {
+                say:'Ok i will wait here!',
+                action:'wait',
+            },
+
+            {
+                say: 'Thanks for tha burger it takes good',
+                action:'leave',
+            },
+        ],
+        
     },
 
     {
