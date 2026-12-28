@@ -27,12 +27,24 @@
     display: flex;
     justify-content: space-between;
     padding: 20px;
+    
 }
 
+
+#dialogue-Options{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
 #dialogue-Options button{
-    background-color: green;
+    background-color: rgb(217, 255, 217);
     padding: 10px;
-    color: white;
+    color: rgb(0, 0, 0);
 }
 
+
+#dialogue-Options button:hover{
+    background-color: green;
+    color: white;
+}

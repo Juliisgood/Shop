@@ -18,11 +18,11 @@ function LoadDialogue(step) {
     const dialogue = NPCData[NPCLevel].dialogue[step]
     const replies = document.getElementById('dialogue-Options')
 
-    replies.textContent =''
+    replies.textContent = ''
 
 
 
-    if(typed) {
+    if (typed) {
         typed.destroy()
     }
 
@@ -34,13 +34,12 @@ function LoadDialogue(step) {
 
         onComplete: () => {
             if (dialogue.action === 'leave') {
-                setTimeout(NextNPC, 200)
+                setTimeout(Idle, 200)
             }
 
             if (dialogue.action === 'wait') {
                 const dialogue = document.getElementById('dialogue')
                 dialogue.style.display = 'none'
-
                 console.log('wating for food')
             }
 
@@ -50,7 +49,7 @@ function LoadDialogue(step) {
                     const replyButton = document.createElement('button')
 
                     replyButton.textContent = dialogue.replies[i][0]
-                    
+
 
                     replyButton.addEventListener('click', (event) => {
                         LoadDialogue(dialogue.replies[i][1])
@@ -66,13 +65,20 @@ function LoadDialogue(step) {
 }
 
 
+function Idle() {
+    const dialogue = document.getElementById('dialogue')
+    dialogue.style.display = 'none'
+    NPC.style.display = 'none'
+}
+
+
 function NextNPC() {
     NPCLevel++
     NPC.textContent = ''
 
-    if(NPCLevel < NPCData.length){
+    if (NPCLevel < NPCData.length) {
         LoadNPC()
-    }else{
+    } else {
         typed.destroy()
     }
 
