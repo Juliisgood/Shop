@@ -7,7 +7,7 @@ const NPC = document.getElementById('NPC')
 
 function LoadNPC() {
 
-    const NPCImage = document.createElement('img')
+    // const NPCImage = document.createElement('img')
     NPCImage.src = NPCData[NPCLevel].img
     NPC.append(NPCImage)
     LoadDialogue(0)

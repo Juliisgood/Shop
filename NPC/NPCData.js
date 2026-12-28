@@ -2,7 +2,7 @@
 const NPCData = [
     {
         name: 'altaf',
-        order: ['pizza', 'burger'],
+        order: ['burger'],
         img: '../assest/NPC/shop-NPC-1.png',
         dialogue: [
             {
@@ -28,18 +28,18 @@ const NPCData = [
             {
                 say: 'Just give me a burger, Your Majesty!',
                 replies: [
-                    ['Sure', 4],
-                    ['Get off, creap', 3],
+                    ['Sure (Take order)', 4],
+                    ['Get off, creap (Leave)', 3],
                 ],
             },
 
             {
-                say: 'FUck you.',
+                say: 'FUCKkK YOU.',
                 action:'leave',
             },
 
             {
-                say:'Ok i will wait here!',
+                say:'Ok, I will wait here!',
                 action:'wait',
             },
 
@@ -54,7 +54,7 @@ const NPCData = [
    {
         name: 'altaf',
         order: ['pizza', 'burger'],
-        img: '../assest/NPC/shop-NPC-1.png',
+        img: '../assest/NPC/shop-NPC-2.png',
         dialogue: [
             {
                 say: 'hey elon musk',
