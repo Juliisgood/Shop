@@ -3,18 +3,13 @@ import NPCData from "./NPCData.js";
 
 let NPCLevel = 0
 let typed
-
+const NPC = document.getElementById('NPC')
 
 function LoadNPC() {
 
-    // Load NPC image
-    const NPC = document.getElementById('NPC')
     const NPCImage = document.createElement('img')
     NPCImage.src = NPCData[NPCLevel].img
-
     NPC.append(NPCImage)
-    console.log(NPCData[NPCLevel].img)
-
     LoadDialogue(0)
 }
 
@@ -43,6 +38,9 @@ function LoadDialogue(step) {
             }
 
             if (dialogue.action === 'wait') {
+                const dialogue = document.getElementById('dialogue')
+                dialogue.style.display = 'none'
+
                 console.log('wating for food')
             }
 
@@ -70,7 +68,6 @@ function LoadDialogue(step) {
 
 function NextNPC() {
     NPCLevel++
-    console.log(NPC + 'hey')
     NPC.textContent = ''
 
     if(NPCLevel < NPCData.length){

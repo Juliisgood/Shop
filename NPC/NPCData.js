@@ -51,12 +51,56 @@ const NPCData = [
         
     },
 
-    {
-        name: 'dilashd',
+   {
+        name: 'altaf',
         order: ['pizza', 'burger'],
-        dialogue: ['Hey elon! How are your?, Pack some burger for me'],
-        img: '../assest/NPC/shop-NPC-1.png'
-    }
+        img: '../assest/NPC/shop-NPC-1.png',
+        dialogue: [
+            {
+                say: 'hey elon musk',
+                replies: [
+                    ['Is shakespeare really dead?', 1],
+                    ['What do you want', 2],
+                    ['Get off creap', 3],
+                ],
+            },
+
+
+            {
+                say: 'Who cares, I can be shakespeare of yous nights!',
+                replies: [
+                    ['No thanks', 3],
+                    ['What do want', 2],
+                    ['Get off creap', 3],
+                ],
+            },
+
+
+            {
+                say: 'Just give a burger, Your Majesty!',
+                replies: [
+                    ['Sure', 4],
+                    ['Get off creap', 3],
+                ],
+            },
+
+            {
+                say: 'FUck you.',
+                action:'leave',
+            },
+
+            {
+                say:'Ok i will wait here!',
+                action:'wait',
+            },
+
+            {
+                say: 'Thanks for tha burger it takes good',
+                action:'leave',
+            },
+        ],
+        
+    },
 ]
 
 export default NPCData
