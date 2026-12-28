@@ -1,10 +1,38 @@
 #NPC{
     position: absolute;
     height: 400px;
-    left: 40%;
+    left: 20%;
     bottom: 400px;
+    display: flex;
 }
 
 #NPC img{
     height: 100%;
 }
+
+
+
+#dialogue{
+    background-color: white;
+    height: 400px;
+    width: 100vw;
+    font-family: "Jersey 15", sans-serif;
+    font-size: 20px;
+    padding: 10px;
+    position: absolute;
+    bottom: 0px;
+    font-size: 42px;
+    font-weight: 100;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+
+#dialogue-Options button{
+    background-color: green;
+    padding: 10px;
+    color: white;
+}
+
