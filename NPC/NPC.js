@@ -34,7 +34,7 @@ function LoadDialogue(step) {
 
         onComplete: () => {
             if (dialogue.action === 'leave') {
-                setTimeout(Idle, 200)
+                setTimeout(Idle, 300)
             }
 
             if (dialogue.action === 'wait') {
