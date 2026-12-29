@@ -1,7 +1,59 @@
-#Bank{
+#Bank {
     background-color: rgb(252, 252, 255);
     position: absolute;
     height: 100vh;
     width: 100vw;
     top: 0%;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    /* align-items: center; */
+    gap: 20px;
+}
+
+
+#BankInput {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#BankInput input {
+    padding: 10px;
+    width: max-content;
+}
+
+#Bank button {
+    width: fit-content;
+    padding: 10px;
+}
+
+
+#OtherLoan {
+    padding: 20px;
+    background-color: rgb(255, 129, 129);
+    width: max-content;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+#CreditScore {
+    background-color: red;
+    width: 500px;
+    height: 10px;
+    border-radius: 10px;
+}
+
+#CreditScoreLoan {
+    background-color: rebeccapurple;
+    width: 30%;
+    height: 100%;
+}
+
+#CreditScoreMoneyBank {
+    background-color: rebeccapurple;
+    width: 30%;
+    height: 100%;
 }
