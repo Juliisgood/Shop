@@ -8,3 +8,16 @@ shopArrowRight.addEventListener('click', (event) => {
 })
 
 
+function money() {
+
+    const money = 400
+
+    const Money = document.getElementById('Money')
+    const MoneyText = document.createElement('p')
+
+    MoneyText.textContent = `$ ${money}`
+
+    Money.append(MoneyText)
+}
+
+money()
