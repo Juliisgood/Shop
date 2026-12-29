@@ -73,6 +73,29 @@ function Idle() {
     const dialogue = document.getElementById('dialogue')
     dialogue.style.display = 'none'
     NPC.style.display = 'none'
+
+    let count = 5
+
+    const TimerUI = document.getElementById('TimerUI')
+    const TimerUIText = document.createElement('p')
+
+    TimerUI.append(TimerUIText)
+
+    TimerUI.style.display = 'block'
+
+    TimerUIText.textContent = `Next order comming in ${count}`
+
+    const timer = setInterval(() => {
+        TimerUIText.textContent = `Next order comming in ${count}`
+        count--
+        console.log('New customer comming it' + count)
+    }, 1000)
+
+    setTimeout(() => {
+        TimerUIText.remove()
+        clearInterval(timer)
+        NextOrder()
+    }, 6000)
 }
 
 
