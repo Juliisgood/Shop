@@ -54,7 +54,7 @@ const NPCData = [
    {
         name: 'altaf',
         order: ['pizza', 'burger'],
-        img: '../assest/NPC/shop-NPC-2.png',
+        img: '../assest/NPC/shop-NPC-1.png',
         dialogue: [
             {
                 say: 'hey elon musk',

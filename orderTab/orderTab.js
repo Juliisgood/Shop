@@ -1,5 +1,11 @@
+import { NPCLevel } from "../NPC/NPC.js"
+import NPCData from "../NPC/NPCData.js"
 
 
+document.addEventListener('OrderTaken', (event) => {
+    console.log(NPCData[NPCLevel])
+})
+console.log(NPCLevel)
 
 function openTab() {
     const tabLable = document.getElementById('tabLable')
@@ -15,17 +21,9 @@ function openTab() {
             orderTab.style.display = 'none'
             tabLable.textContent = 'Open tab'
         }
-
-
-
-
     })
-
-
-
-
-
 }
+
 
 function tabDrag() {
     const orderTab = document.getElementById('orderTab')
@@ -63,6 +61,13 @@ function tabDrag() {
     })
 }
 
+
+function orders() {
+
+}
+
+
+orders()
 tabDrag()
 openTab()
 

@@ -1,13 +1,14 @@
 import Typed from "https://cdn.jsdelivr.net/npm/typed.js@2.1.0/+esm";
 import NPCData from "./NPCData.js";
 
-let NPCLevel = 0
+export let NPCLevel = 0
+
 let typed
 const NPC = document.getElementById('NPC')
 
 function LoadNPC() {
 
-    // const NPCImage = document.createElement('img')
+    const NPCImage = document.createElement('img')
     NPCImage.src = NPCData[NPCLevel].img
     NPC.append(NPCImage)
     LoadDialogue(0)
@@ -34,10 +35,11 @@ function LoadDialogue(step) {
 
         onComplete: () => {
             if (dialogue.action === 'leave') {
-                setTimeout(Idle, 300)
+                setTimeout(NextOrder, 300)
             }
 
             if (dialogue.action === 'wait') {
+                document.dispatchEvent(new Event("OrderTaken"))
                 const dialogue = document.getElementById('dialogue')
                 dialogue.style.display = 'none'
                 console.log('wating for food')
@@ -72,8 +74,9 @@ function Idle() {
 }
 
 
-function NextNPC() {
+function NextOrder() {
     NPCLevel++
+    
     NPC.textContent = ''
 
     if (NPCLevel < NPCData.length) {
