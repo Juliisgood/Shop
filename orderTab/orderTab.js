@@ -67,18 +67,21 @@ function orders() {
         const orderTabContent = document.getElementById('orderTabContent')
         
 
-        const orderTabContentCard = createElement('div')
+        const orderTabContentCard = document.createElement('div')
         orderTabContentCard.id = 'orderTabContentCard'
 
-        const orderTabContentCardTitle = createElement('h4')
+        const orderTabContentCardTitle = document.createElement('h4')
         orderTabContentCardTitle.id = 'orderTabContentCardTitle'
 
-        const orderTabContentCardP = createElement('p')
+        const orderTabContentCardP = document.createElement('p')
         orderTabContentCardP.id = 'orderTabContentCardP'
 
         orderTabContent.append(orderTabContentCard)
         orderTabContentCard.append(orderTabContentCardTitle)
         orderTabContentCard.append(orderTabContentCardP)
+
+        orderTabContentCardTitle.textContent = NPCData[NPCLevel].name
+        console.log(NPCData[NPCLevel].name)
         
     })
 }

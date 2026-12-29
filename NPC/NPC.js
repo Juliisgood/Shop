@@ -93,4 +93,4 @@ function NextOrder() {
 
 
 
-// LoadNPC()
+LoadNPC()
