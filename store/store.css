@@ -9,65 +9,7 @@ body {
     padding: 0%;
 }
 
-#Shop {
-    background-color: beige;
-    height: 100vh;
-    align-items: end;
-    display: flex;
-}
 
-#Shop img {
-    width: 100%;
-}
-
-
-#lableStore,
-#lableBagpack {
-    background-color: orange;
-    height: 30px;
-    width: 100px;
-    position: absolute;
-    top: 0px;
-    left: 100px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    transition: 250ms;
-}
-
-#lableBagpack {
-    background-color: rgb(132, 255, 83);
-    left: 220px;
-}
-
-#lableStore:hover {
-    transform: scale(1.1);
-}
-
-#lableBagpack:hover {
-    transform: scale(1.1);
-}
-
-
-#shopArrowRight{
-    position: absolute;
-    right: 0px;
-    background-color: rgba(165, 42, 42, 0.103);
-    height: 60px;
-    top: 30%;
-    padding: 10px;
-    cursor: pointer;
-    transition: 250ms;
-}
-
-#shopArrowRight img{
-    height: 100%;
-}
-
-#shopArrowRight:hover{
-  background-color: rgba(165, 42, 42, 0.582);  
-}
 
 #Store {
     background-color: white;
