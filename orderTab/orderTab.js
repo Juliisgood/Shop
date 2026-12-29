@@ -1,11 +1,9 @@
+
 import { NPCLevel } from "../NPC/NPC.js"
 import NPCData from "../NPC/NPCData.js"
 
 
-document.addEventListener('OrderTaken', (event) => {
-    console.log(NPCData[NPCLevel])
-})
-console.log(NPCLevel)
+
 
 function openTab() {
     const tabLable = document.getElementById('tabLable')
@@ -13,13 +11,13 @@ function openTab() {
 
 
     tabLable.addEventListener('click', (event) => {
-        if (orderTab.style.display == 'none') {
-            orderTab.style.display = 'flex'
-            tabLable.textContent = 'close Tab'
-            console
-        } else {
+        if (orderTab.style.display == 'flex') {
             orderTab.style.display = 'none'
             tabLable.textContent = 'Open tab'
+            console
+        } else {
+            orderTab.style.display = 'flex'
+            tabLable.textContent = 'Close tab'
         }
     })
 }
@@ -63,7 +61,26 @@ function tabDrag() {
 
 
 function orders() {
+    document.addEventListener('OrderTaken', (event) => {
+        console.log(NPCData[NPCLevel])
 
+        const orderTabContent = document.getElementById('orderTabContent')
+        
+
+        const orderTabContentCard = createElement('div')
+        orderTabContentCard.id = 'orderTabContentCard'
+
+        const orderTabContentCardTitle = createElement('h4')
+        orderTabContentCardTitle.id = 'orderTabContentCardTitle'
+
+        const orderTabContentCardP = createElement('p')
+        orderTabContentCardP.id = 'orderTabContentCardP'
+
+        orderTabContent.append(orderTabContentCard)
+        orderTabContentCard.append(orderTabContentCardTitle)
+        orderTabContentCard.append(orderTabContentCardP)
+        
+    })
 }
 
 

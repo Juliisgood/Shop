@@ -18,6 +18,9 @@ function LoadDialogue(step) {
 
     const dialogue = NPCData[NPCLevel].dialogue[step]
     const replies = document.getElementById('dialogue-Options')
+    const dialogueUI = document.getElementById('dialogue')
+    dialogueUI.style.display = 'flex'
+
 
     replies.textContent = ''
 
@@ -35,7 +38,7 @@ function LoadDialogue(step) {
 
         onComplete: () => {
             if (dialogue.action === 'leave') {
-                setTimeout(NextOrder, 300)
+                setTimeout(Idle, 300)
             }
 
             if (dialogue.action === 'wait') {
@@ -90,4 +93,4 @@ function NextOrder() {
 
 
 
-LoadNPC()
+// LoadNPC()
