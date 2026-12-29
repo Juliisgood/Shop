@@ -13,3 +13,31 @@
 #shopBack img{
     width: 100%;
 }
+
+#machine{
+    width: 300px;
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    bottom: 170px;
+    left: 40%;
+}
+
+#machine img{
+    height: 100%;
+    width: 100%;
+    transition: 250ms;
+}
+
+#machine img:hover{
+    transform: scale(1.1);
+}
+
+
+#shopArrowRight{
+    background-color: green;
+    position: absolute;
+    
+}

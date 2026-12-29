@@ -36,7 +36,6 @@ function LoadDialogue(step) {
         showCursor: false,
 
         onComplete: () => {
-            document.dispatchEvent(new Event("OrderTaken"))
             if (dialogue.action === 'leave') {
                 setTimeout(Idle, 300)
             }

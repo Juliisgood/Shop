@@ -78,14 +78,12 @@ function orders() {
 
         const orderNumber = document.createElement('h4')
 
-        
-        const orderItems = document.createElement('li')
-
+    
         orderTabContent.append(orderCard)
         orderCard.append(orderNumber)
         orderCard.append(NPCName)
         orderCard.append(orderTabContentCardP)
-        orderCard.append(orderItems)
+        
         
 
         NPCName.textContent = "Name:" + '';
@@ -93,6 +91,8 @@ function orders() {
         orderNumber.textContent = NPCData[NPCLevel].orderNumber
 
         for (let i = 0; i < NPCData[NPCLevel].order.length; i++) {
+            const orderItems = document.createElement('li')
+            orderCard.append(orderItems)
             orderItems.textContent = NPCData[NPCLevel].order[i]
         }
 
