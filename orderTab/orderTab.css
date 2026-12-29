@@ -51,6 +51,7 @@
     flex-direction: column;
     gap: 10px;
     width: calc(100% - 100px);
+    cursor: default;
 }
 
 #orderTabContentCard{
