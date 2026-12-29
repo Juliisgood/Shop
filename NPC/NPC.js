@@ -7,7 +7,6 @@ let typed
 const NPC = document.getElementById('NPC')
 
 function LoadNPC() {
-
     const NPCImage = document.createElement('img')
     NPCImage.src = NPCData[NPCLevel].img
     NPC.append(NPCImage)
@@ -37,6 +36,7 @@ function LoadDialogue(step) {
         showCursor: false,
 
         onComplete: () => {
+            document.dispatchEvent(new Event("OrderTaken"))
             if (dialogue.action === 'leave') {
                 setTimeout(Idle, 300)
             }
@@ -79,7 +79,7 @@ function Idle() {
 
 function NextOrder() {
     NPCLevel++
-    
+
     NPC.textContent = ''
 
     if (NPCLevel < NPCData.length) {

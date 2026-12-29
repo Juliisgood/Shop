@@ -67,20 +67,35 @@ function orders() {
         const orderTabContent = document.getElementById('orderTabContent')
         
 
-        const orderTabContentCard = document.createElement('div')
-        orderTabContentCard.id = 'orderTabContentCard'
+        const orderCard = document.createElement('div')
+        orderCard.id = 'orderTabContentCard'
 
-        const orderTabContentCardTitle = document.createElement('h4')
-        orderTabContentCardTitle.id = 'orderTabContentCardTitle'
-
+        const NPCName = document.createElement('h5')
+        NPCName.id = 'orderTabContentCardTitle'
+        
         const orderTabContentCardP = document.createElement('p')
         orderTabContentCardP.id = 'orderTabContentCardP'
 
-        orderTabContent.append(orderTabContentCard)
-        orderTabContentCard.append(orderTabContentCardTitle)
-        orderTabContentCard.append(orderTabContentCardP)
+        const orderNumber = document.createElement('h4')
 
-        orderTabContentCardTitle.textContent = NPCData[NPCLevel].name
+        
+        const orderItems = document.createElement('li')
+
+        orderTabContent.append(orderCard)
+        orderCard.append(orderNumber)
+        orderCard.append(NPCName)
+        orderCard.append(orderTabContentCardP)
+        orderCard.append(orderItems)
+        
+
+        NPCName.textContent = "Name:" + '';
+        NPCName.textContent += NPCData[NPCLevel].name
+        orderNumber.textContent = NPCData[NPCLevel].orderNumber
+
+        for (let i = 0; i < NPCData[NPCLevel].order.length; i++) {
+            orderItems.textContent = NPCData[NPCLevel].order[i]
+        }
+
         console.log(NPCData[NPCLevel].name)
         
     })

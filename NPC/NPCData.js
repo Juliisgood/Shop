@@ -1,8 +1,9 @@
 
 const NPCData = [
     {
+        orderNumber:'#Order: 1',
         name: 'altaf',
-        order: ['burger'],
+        order: ['burger', 'james'],
         img: '../assest/NPC/shop-NPC-1.png',
         dialogue: [
             {
