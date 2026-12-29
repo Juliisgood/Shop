@@ -6,10 +6,18 @@ let isDragging = false
 
 orderTab.addEventListener('pointerdown', (event) => {
     isDragging = true
-    offsetX = event.offsetX - orderTab.offsetLeft
-    offsetY = event.offsetY - orderTab.offsetTop
 
-    orderTab.setPointerCapture(e.pointerId)
+    const size = orderTab.getBoundingClientRect()
+
+    offsetX = event.offsetX - size.left
+    offsetY = event.offsetY - size.top
+
+    orderTab.style.left = `${size.left}px`
+    orderTab.style.top = `${size.top}px`
+
+    orderTab.style.transform = 'none'
+
+    orderTab.setPointerCapture(event.pointerId)
 })
 
 
@@ -24,5 +32,10 @@ orderTab.addEventListener('pointermove', (event) => {
 
 
 orderTab.addEventListener('pointerup', (event) => {
+    isDragging = false
+})
+
+
+orderTab.addEventListener('pointercancel', (event) => {
     isDragging = false
 })
