@@ -31,8 +31,6 @@ function SectionLoan() {
             ammount: Ammount,
             purpose: Purpose,
             paid: false,
-            intrest: 5,
-            time: Date.now()
         })
 
 
@@ -58,6 +56,8 @@ async function OtherLoans() {
     const OtherLoan = document.getElementById('OtherLoan')
 
     for (let i = 0; i < getLoans.length; i++) {
+
+        let intrest = getLoans[i].ammount * 0.20
         
 
         const LoanCard = document.createElement('div')
@@ -67,18 +67,16 @@ async function OtherLoans() {
         LoanAmmout.textContent = `$${getLoans[i].ammount}`
 
         const LoanIntrest = document.createElement('h5')
-
+        LoanIntrest.textContent = "Intrest $20"
 
         const totalAmmount = document.createElement('h3')
-
-
-        
+        totalAmmount.textContent =  `Total payble ammount $${intrest + getLoans[i].ammount}`
 
         OtherLoan.append(LoanCard)
         LoanCard.append(LoanAmmout)
         LoanCard.append(LoanIntrest)
         LoanCard.append(totalAmmount)
-        console.log(getLoans[i].ammount)
+        console.log(getLoans[i].ammount * 0.05)
 
     }
 }
