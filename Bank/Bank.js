@@ -10,6 +10,14 @@ function openBank() {
     })
 }
 
+function closeBank() {
+    const BankBack = document.getElementById('BankBack')
+    const Bank = document.getElementById('Bank')
+    BankBack.addEventListener('click', (event) => {
+        Bank.style.display = 'none'
+    })
+}
+
 
 function SectionLoan() {
 
@@ -79,7 +87,6 @@ async function OtherLoans() {
 }
 
 OtherLoans()
-
-
+closeBank()
 openBank()
 SectionLoan()
