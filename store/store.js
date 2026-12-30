@@ -58,7 +58,7 @@ function LoadItemCard() {
 
         const cartCardPrice = document.getElementsByClassName('cartCardPrice')
 
-        
+
 
 
         newItemQteRight.addEventListener('click', (event) => {
@@ -71,12 +71,14 @@ function LoadItemCard() {
         newItemQteLeft.addEventListener('click', (event) => {
 
             if (qte > 1) {
-                qte = qte - 1 
+                qte = qte - 1
             }
 
             cartCardPrice[i].textContent = storeData[i].price * qte
             newItemQteMiddle.textContent = qte
         })
+
+
 
 
         // adding Qte into the card div
@@ -117,6 +119,7 @@ function StoreClosefunc() {
 }
 
 
+
 function BuyNow() {
     const cartBuy = document.createElement('button')
     cartBuy.id = 'cartBuy'
@@ -125,6 +128,15 @@ function BuyNow() {
     const StoreCart = document.getElementById('StoreCart')
 
     StoreCart.append(cartBuy)
+
+
+
+    cartBuy.addEventListener('click', () => {
+        const cartCardPrice = document.getElementsByClassName('cartCardPrice')
+        console.log(cartCardPrice.value)
+    })
+
+    
 
 
 }
@@ -155,6 +167,8 @@ function addToCard() {
             cartCardImg.src = storeData[i].img
             cartCardTitle.textContent = storeData[i].name
             cartCardPrice.textContent = storeData[i].price
+
+            console.log(cartCardPrice.value)
 
 
 

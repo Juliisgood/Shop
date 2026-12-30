@@ -66,8 +66,12 @@ async function OtherLoans() {
     OtherLoan.textContent = ''
     for (let i = 0; i < getLoans.length; i++) {
 
+
         let intrest = getLoans[i].ammount * 2
 
+        const PayOutstanding = document.createElement('button')
+        PayOutstanding.textContent = 'Pay Outstanding'
+        PayOutstanding.id = 'PayOutstanding'
 
         const LoanCard = document.createElement('div')
         LoanCard.id = 'OtherLoanCard'
@@ -85,6 +89,7 @@ async function OtherLoans() {
         LoanCard.append(LoanAmmout)
         LoanCard.append(LoanIntrest)
         LoanCard.append(totalAmmount)
+        LoanCard.append(PayOutstanding)
         console.log(getLoans[i].ammount * 0.05)
 
     }

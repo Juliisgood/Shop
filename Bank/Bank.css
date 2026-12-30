@@ -138,3 +138,10 @@
     font-weight: 900;
     color: rgb(0, 0, 0);
 }
+
+
+#PayOutstanding{
+    padding: 10px;
+    background-color: rgb(255, 130, 130);
+    color: white;
+}
