@@ -12,7 +12,7 @@ function openBank() {
 
 
 function SectionLoan() {
-    
+
     const BankInputButton = document.getElementById('BankInputButton')
     const BankAmmout = document.getElementById('BankAmmout')
     const LoanPurposeInput = document.getElementById('LoanPurposeInput')
@@ -20,29 +20,34 @@ function SectionLoan() {
     BankInputButton.addEventListener('click', async () => {
         let Money = await localforage.getItem('money')
         let Loans = await localforage.getItem('loans') ?? []
-        
+
         const Ammount = Number(BankAmmout.value)
         const Purpose = LoanPurposeInput.value
 
         Money += Ammount
 
         Loans.push({
-            id:crypto.randomUUID(),
-            ammount:Ammount,
+            id: crypto.randomUUID(),
+            ammount: Ammount,
             purpose: Purpose,
-            paid:false, 
-            intrest:5,
-            time:Date.now()
+            paid: false,
+            intrest: 5,
+            time: Date.now()
         })
 
 
-       
+
         await localforage.setItem('money', Money)
         await localforage.setItem('loans', Loans)
         console.log(Money)
 
         Bank.style.display = 'none'
     })
+
+}
+
+
+async function intrestCal() {
     
 }
 
@@ -50,14 +55,31 @@ function SectionLoan() {
 
 async function OtherLoans() {
     const getLoans = await localforage.getItem('loans')
-
-    const LoanCard = document.createElement('div')
-    const LoanAmmout = document.createElement('h1')
-    const LoanIntrest
+    const OtherLoan = document.getElementById('OtherLoan')
 
     for (let i = 0; i < getLoans.length; i++) {
-        console.log(getLoans[i].ammount)
         
+
+        const LoanCard = document.createElement('div')
+        LoanCard.id = 'OtherLoanCard'
+
+        const LoanAmmout = document.createElement('h1')
+        LoanAmmout.textContent = `$${getLoans[i].ammount}`
+
+        const LoanIntrest = document.createElement('h5')
+
+
+        const totalAmmount = document.createElement('h3')
+
+
+        
+
+        OtherLoan.append(LoanCard)
+        LoanCard.append(LoanAmmout)
+        LoanCard.append(LoanIntrest)
+        LoanCard.append(totalAmmount)
+        console.log(getLoans[i].ammount)
+
     }
 }
 
