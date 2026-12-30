@@ -58,24 +58,34 @@
     </div>
 
     <div id="Bank">
-        <p>Bank</p>
-        <div id="BankInput">
-            <label for="BankAmmout">Tell us how much money you need</label>
-            <input id="BankAmmout" type="number" placeholder="Loan ammount" >
-        </div>
-
         <div id="CreditScore">
             <div id="CreditScoreLoan"></div>
             <div id="CreditScoreMoneyBank"></div>
             <div id="CreditScoreIntrest"></div>
         </div>
 
-        <button>Section loan</button>
+        <div id="GetLoan">
+            <h2>Get loan</h2>
+            <div id="BankInput">
+                <label for="BankAmmout">Enter the loan ammount</label>
+                <div id="BankInputCore">
+                    <h1>$</h1>
+                    <input id="BankAmmout" type="number" placeholder="Loan">
+                </div>
+
+            </div>
+
+            <button id="BankInputButton" >Section loan</button>
+        </div>
+
+
 
         <div id="OtherLoan">
-            <h1>$88</h1>
-            <h5>Intrest: 5%</h5>
-            <h3>Total due: $99</h3>
+            <div id="OtherLoanCard">
+                <h1>$88</h1>
+                <h5>Intrest: 5%</h5>
+                <h3>Total due: $99</h3>
+            </div>
         </div>
     </div>
 
@@ -131,12 +141,18 @@
     </div>
 </body>
 
-<link rel="stylesheet" href="./Bank/Bank.js">
+
+<script type="module" src="./Bank/Bank.js"></script>
 <script type="module" src="./Coffie/coffie.js"></script>
 <script type="module" src="./orderTab/orderTab.js"></script>
 <script type="module" src="./shopFront/shopFront.js"></script>
 <script type="module" src="./NPC/NPC.js"></script>
 <script type="module" src="./store/store.js"></script>
 <script type="module" src="./shopBack/shopBack.js"></script>
+
+
+
+<script  src="https://cdn.jsdelivr.net/npm/localforage/dist/localforage.min.js"></script>
+<script  src="script.js"></script>
 
 </html>
