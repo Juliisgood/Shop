@@ -3,6 +3,7 @@ import storeData from "./storeData.js"
 
 const StoreCardContainer = document.getElementById('StoreCards')
 
+let cart = []
 
 function LoadItemCard() {
 
@@ -63,7 +64,18 @@ function LoadItemCard() {
 
         newItemQteRight.addEventListener('click', (event) => {
             qte++
-            cartCardPrice[i].textContent = storeData[i].price * qte
+
+            let item;
+            for (let j = 0; j < cart.length; j++) {
+                if (cart[j].id === storeData[i].id) {
+                    item = cart[j]
+                    break
+                }
+            }
+
+            const price = document.getElementById('price-' + item.id)
+
+            price.textContent = storeData[i].price * qte
             newItemQteMiddle.textContent = qte
         })
 
@@ -73,6 +85,20 @@ function LoadItemCard() {
             if (qte > 1) {
                 qte = qte - 1
             }
+
+            let item;
+
+            for (let j = 0; j < cart.length; j++) {
+                if (cart[j].id === storeData[i].id) {
+                    item = cart[i]
+                    break
+                }
+
+            }
+
+            item.qte = qte
+
+            
 
             cartCardPrice[i].textContent = storeData[i].price * qte
             newItemQteMiddle.textContent = qte
@@ -133,10 +159,11 @@ function BuyNow() {
 
     cartBuy.addEventListener('click', () => {
         const cartCardPrice = document.getElementsByClassName('cartCardPrice')
-        console.log(cartCardPrice.value)
+        console.log(cartCardPrice[0].value)
+        // console.log(cartCardPrice)
     })
 
-    
+
 
 
 }
@@ -162,6 +189,7 @@ function addToCard() {
             const cartCardPrice = document.createElement('p')
 
             cartCardPrice.classList = 'cartCardPrice'
+            cartCardPrice.id = 'price' + storeData[i].id
 
 
             cartCardImg.src = storeData[i].img
@@ -180,6 +208,12 @@ function addToCard() {
 
             GetStoreAddToCartButton[i].style.display = 'none'
             newCartItem[i].style.display = 'flex'
+
+
+            cart.push({
+                id: storeData[i].id,
+                qte: 1
+            })
 
         })
 
