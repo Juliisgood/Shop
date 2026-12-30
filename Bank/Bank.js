@@ -19,7 +19,7 @@ function SectionLoan() {
 
     BankInputButton.addEventListener('click', async () => {
         let Money = await localforage.getItem('money')
-        let Loans = await localforage.getItem('Loans') ?? []
+        let Loans = await localforage.getItem('loans') ?? []
         
         const Ammount = Number(BankAmmout.value)
         const Purpose = LoanPurposeInput.value
@@ -45,6 +45,23 @@ function SectionLoan() {
     })
     
 }
+
+
+
+async function OtherLoans() {
+    const getLoans = await localforage.getItem('loans')
+
+    const LoanCard = document.createElement('div')
+    const LoanAmmout = document.createElement('h1')
+    const LoanIntrest
+
+    for (let i = 0; i < getLoans.length; i++) {
+        console.log(getLoans[i].ammount)
+        
+    }
+}
+
+OtherLoans()
 
 
 openBank()

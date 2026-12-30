@@ -12,7 +12,7 @@ shopArrowRight.addEventListener('click', (event) => {
 
 async function money () {
 
-    const money = await localforage.getItem('money') ?? 400
+    const money = await localforage.getItem('money') ?? 0
     const Money = document.getElementById('Money')
     const MoneyText = document.createElement('p')
 
