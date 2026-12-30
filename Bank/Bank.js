@@ -38,6 +38,7 @@ function SectionLoan() {
         await localforage.setItem('loans', Loans)
         console.log(Money)
         OtherLoans()
+        document.dispatchEvent(new Event("LoanTaken"))
         Bank.style.display = 'none'
     })
 
@@ -48,7 +49,7 @@ function SectionLoan() {
 
 async function OtherLoans() {
     const getLoans = await localforage.getItem('loans')
-    const OtherLoan = document.getElementById('OtherLoan')
+    const OtherLoan = document.getElementById('LoanList')
 
     OtherLoan.textContent = ''
     for (let i = 0; i < getLoans.length; i++) {
@@ -66,7 +67,7 @@ async function OtherLoans() {
         LoanIntrest.textContent = "Intrest $20"
 
         const totalAmmount = document.createElement('h3')
-        totalAmmount.textContent = `Total payble ammount $${intrest + getLoans[i].ammount}`
+        totalAmmount.textContent = `Total amount $${intrest + getLoans[i].ammount}`
 
         OtherLoan.append(LoanCard)
         LoanCard.append(LoanAmmout)

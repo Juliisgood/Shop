@@ -10,10 +10,11 @@ shopArrowRight.addEventListener('click', (event) => {
 })
 
 
-async function money () {
-
+async function money() {
     const money = await localforage.getItem('money') ?? 0
     const Money = document.getElementById('Money')
+
+    Money.textContent = ''
     const MoneyText = document.createElement('p')
 
     MoneyText.textContent = `$ ${money}`
@@ -22,5 +23,10 @@ async function money () {
 
     await localforage.setItem('money', money)
 }
+
+document.addEventListener('LoanTaken', (event) => {
+    money()
+    console.log('added')
+})
 
 money()

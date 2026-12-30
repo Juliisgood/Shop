@@ -15,9 +15,15 @@
     margin-top: 50px;
     width: 100%;
     height: max-content;
+
+    
+}
+
+#LoanList {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-    gap: 50px;
+    gap: 30px;
+    margin: 20px;
 }
 
 #OtherLoanCard {
@@ -77,25 +83,25 @@
 }
 
 
-#BankInputButton{
+#BankInputButton {
     padding: 10px;
 }
 
 
-#BankInput{
+#BankInput {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
 
-#BankInputCore{
+#BankInputCore {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-#BankAmmout{
+#BankAmmout {
     height: 50px;
     padding: 10px;
     font-size: 30px;
@@ -106,15 +112,15 @@
 
 
 
-#LoanPurpose{
+#LoanPurpose {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
 
-#LoanPurposeInput{
-      height: 50px;
+#LoanPurposeInput {
+    height: 50px;
     padding: 10px;
     font-size: 30px;
     width: 200px;
