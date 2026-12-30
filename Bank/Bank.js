@@ -29,26 +29,29 @@ function SectionLoan() {
         let Money = await localforage.getItem('money')
         let Loans = await localforage.getItem('loans') ?? []
 
-        const Ammount = Number(BankAmmout.value)
+        if (Number(BankAmmout.value) && BankAmmout.value > 0) {
+            const Ammount = Number(BankAmmout.value)
 
 
-        Money += Ammount
+            Money += Ammount
 
-        Loans.push({
-            id: crypto.randomUUID(),
-            ammount: Ammount,
-            paid: false,
-        })
+            Loans.push({
+                id: crypto.randomUUID(),
+                ammount: Ammount,
+                paid: false,
+            })
 
 
 
-        await localforage.setItem('money', Money)
-        await localforage.setItem('loans', Loans)
-        console.log(Money)
-        OtherLoans()
-        document.dispatchEvent(new Event("LoanTaken"))
-        BankAmmout.value = ''
-        Bank.style.display = 'none'
+            await localforage.setItem('money', Money)
+            await localforage.setItem('loans', Loans)
+            console.log(Money)
+            OtherLoans()
+            document.dispatchEvent(new Event("LoanTaken"))
+            BankAmmout.value = ''
+            Bank.style.display = 'none'
+        }
+
     })
 
 }

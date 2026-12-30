@@ -42,11 +42,15 @@ function CoffieQuantity() {
 
 
 function MakeCoffie(){
-    
+    const MakeCoffie = document.getElementById('MakeCoffie')
+    const CoffieQuantityValue = document.getElementById('CoffieQuantityValue')
+
+    MakeCoffie.addEventListener('click', (event) => {
+        console.log(CoffieQuantityValue.value)
+    })
 }
 
-
+MakeCoffie()
 CoffieQuantity()
-
 openCoffieUI()
 
