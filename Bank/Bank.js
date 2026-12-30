@@ -47,6 +47,7 @@ function SectionLoan() {
         console.log(Money)
         OtherLoans()
         document.dispatchEvent(new Event("LoanTaken"))
+        BankAmmout.value = ''
         Bank.style.display = 'none'
     })
 
@@ -62,7 +63,7 @@ async function OtherLoans() {
     OtherLoan.textContent = ''
     for (let i = 0; i < getLoans.length; i++) {
 
-        let intrest = getLoans[i].ammount * 0.20
+        let intrest = getLoans[i].ammount * 2
 
 
         const LoanCard = document.createElement('div')
@@ -72,7 +73,7 @@ async function OtherLoans() {
         LoanAmmout.textContent = `$${getLoans[i].ammount}`
 
         const LoanIntrest = document.createElement('h5')
-        LoanIntrest.textContent = "Intrest $20"
+        LoanIntrest.textContent = "Intrest 200%"
 
         const totalAmmount = document.createElement('h3')
         totalAmmount.textContent = `Total amount $${intrest + getLoans[i].ammount}`
