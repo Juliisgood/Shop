@@ -15,21 +15,20 @@ function SectionLoan() {
 
     const BankInputButton = document.getElementById('BankInputButton')
     const BankAmmout = document.getElementById('BankAmmout')
-    const LoanPurposeInput = document.getElementById('LoanPurposeInput')
+
 
     BankInputButton.addEventListener('click', async () => {
         let Money = await localforage.getItem('money')
         let Loans = await localforage.getItem('loans') ?? []
 
         const Ammount = Number(BankAmmout.value)
-        const Purpose = LoanPurposeInput.value
+
 
         Money += Ammount
 
         Loans.push({
             id: crypto.randomUUID(),
             ammount: Ammount,
-            purpose: Purpose,
             paid: false,
         })
 
@@ -38,16 +37,12 @@ function SectionLoan() {
         await localforage.setItem('money', Money)
         await localforage.setItem('loans', Loans)
         console.log(Money)
-
+        OtherLoans()
         Bank.style.display = 'none'
     })
 
 }
 
-
-async function intrestCal() {
-    
-}
 
 
 
@@ -55,10 +50,11 @@ async function OtherLoans() {
     const getLoans = await localforage.getItem('loans')
     const OtherLoan = document.getElementById('OtherLoan')
 
+    OtherLoan.textContent = ''
     for (let i = 0; i < getLoans.length; i++) {
 
         let intrest = getLoans[i].ammount * 0.20
-        
+
 
         const LoanCard = document.createElement('div')
         LoanCard.id = 'OtherLoanCard'
@@ -70,7 +66,7 @@ async function OtherLoans() {
         LoanIntrest.textContent = "Intrest $20"
 
         const totalAmmount = document.createElement('h3')
-        totalAmmount.textContent =  `Total payble ammount $${intrest + getLoans[i].ammount}`
+        totalAmmount.textContent = `Total payble ammount $${intrest + getLoans[i].ammount}`
 
         OtherLoan.append(LoanCard)
         LoanCard.append(LoanAmmout)

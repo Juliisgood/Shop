@@ -17,7 +17,7 @@ const NPCData = [
 
 
             {
-                say: 'Who cares, I can be shakespeare of yous nights!',
+                say: 'Who cares? I can be the Shakespeare of your nights!',
                 replies: [
                     ['No thanks. (Leave)', 3],
                     ['What do you want? (Order)', 2],
