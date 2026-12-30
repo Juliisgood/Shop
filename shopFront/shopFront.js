@@ -1,7 +1,5 @@
-
-
-/** @type {import('localforage')} */
-const storage = window.localforage
+/** @type {typeof import('localforage')} */
+const localforage = Reflect.get(window, 'localforage')
 
 
 const shopArrowRight = document.getElementById('shopArrowRight')

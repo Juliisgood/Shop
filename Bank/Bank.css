@@ -4,7 +4,7 @@
     height: 100vh;
     width: 100vw;
     top: 0%;
-    display: none2;
+    display: none;
 }
 
 
@@ -13,6 +13,8 @@
     margin: 10px;
     padding: 10px;
     margin-top: 50px;
+    width: 100%;
+    height: max-content;
 }
 
 #OtherLoanCard {
@@ -61,12 +63,14 @@
 
 #GetLoan {
     position: absolute;
-    top: 40%;
-    left: 40%;
+    top: 30%;
+    left: 30%;
     transform: translate(40%, 40%);
     display: flex;
     flex-direction: column;
     gap: 20px;
+    background-color: rgb(206, 156, 255);
+    padding: 50px;
 }
 
 
@@ -95,4 +99,22 @@
     width: 200px;
     font-weight: 900;
     color: brown;
+}
+
+
+
+#LoanPurpose{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+#LoanPurposeInput{
+      height: 50px;
+    padding: 10px;
+    font-size: 30px;
+    width: 200px;
+    font-weight: 900;
+    color: rgb(0, 0, 0);
 }
