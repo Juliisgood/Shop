@@ -59,7 +59,7 @@ function LoadItemCard() {
 
         // added content into Qte html
 
-        const cartCardPrice = document.getElementsByClassName('cartCardPrice')
+
 
 
 
@@ -70,7 +70,6 @@ function LoadItemCard() {
             let item;
             for (let j = 0; j < cart.length; j++) {
                 if (cart[j].id === storeData[i].id) {
-                    console.log(item = cart[j])
                     item = cart[j]
                     item.qte = qte
                 }
@@ -95,7 +94,6 @@ function LoadItemCard() {
                 if (cart[j].id === storeData[i].id) {
                     item = cart[j]
                 }
-
             }
 
             item.qte = qte
@@ -160,25 +158,42 @@ function BuyNow() {
 
 
     cartBuy.addEventListener('click', async () => {
-        let inventory  = await localforage.getItem('inventory') ?? []
+        let inventory = await localforage.getItem('inventory') ?? []
+
+
+
 
         for (let i = 0; i < cart.length; i++) {
 
             let found = false
 
-            for (let j = 0; j < inventory.length; j++) {
-                if(cart[i].id === inventory[j].id){
-                    inventory[j].qte += cart[i].qte
-                    found = true
-                    
-                }
-                
+
+            let totalPrice = 0
+            for (let i = 0; i < cart.length; i++) {
+                totalPrice += (cart[i].qte * cart[i].price)
+                console.log(totalPrice)
             }
 
-            if(found === false){
+            console.log(totalPrice)
+
+
+
+            for (let j = 0; j < inventory.length; j++) {
+                if (cart[i].id === inventory[j].id) {
+                    inventory[j].qte += cart[i].qte
+                    found = true
+
+
+                }
+
+
+
+            }
+
+            if (found === false) {
                 inventory.push(cart[i])
             }
-            
+
         }
 
 
@@ -195,7 +210,7 @@ function BuyNow() {
         LoadItemCard()
         addToCard()
 
-        
+
     })
 
 
@@ -231,8 +246,6 @@ function addToCard() {
             cartCardTitle.textContent = storeData[i].name
             cartCardPrice.textContent = storeData[i].price
 
-            console.log(cartCardPrice.value)
-
 
 
             StoreCart.append(cartCard)
@@ -247,7 +260,8 @@ function addToCard() {
 
             cart.push({
                 id: storeData[i].id,
-                qte: 1
+                qte: 1,
+                price: storeData[i].price
             })
 
         })
