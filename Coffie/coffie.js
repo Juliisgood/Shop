@@ -63,7 +63,7 @@ async function MakeCoffie() {
         for (let i = 0; i < inventory.length; i++) {
             for (let j = 0; j < Coffierecipe.length; j++) {
                 if (Coffierecipe[j] === inventory[i].id) {
-                    if (inventory[j].qte >= quantity) {
+                    if (inventory[i].qte >= quantity) {
                         found++
                     }
 
@@ -87,7 +87,7 @@ async function MakeCoffie() {
         for (let i = 0; i < Coffierecipe.length; i++) {
             for (let j = 0; j < inventory.length; j++) {
                 if (Coffierecipe[i] === inventory[j].id) {
-                    inventory[i].qte -= quantity
+                    inventory[j].qte -= quantity
                     break
                 }
 
@@ -95,11 +95,13 @@ async function MakeCoffie() {
 
         }
 
-        
+
 
 
         await localforage.setItem('coffie', coffie),
             await localforage.setItem('inventory', inventory)
+
+        document.dispatchEvent(new Event("CreatedCoffie"))
 
     })
 

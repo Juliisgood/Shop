@@ -7,8 +7,14 @@ import storeData from "../store/storeData.js"
 
 const Inventory = document.getElementById('inventory')
 
-document.addEventListener('ItemBuyed', () =>{
+document.addEventListener('ItemBuyed',  () =>{
     FetchInventoryData()
+})
+
+
+document.addEventListener('CreatedCoffie', async () => {
+    await removeItem()
+    await FetchInventoryData()
 })
 
 async function FetchInventoryData() {
@@ -58,12 +64,14 @@ async function removeItem() {
 
     const ItemFromDB = await localforage.getItem('inventory') ?? []
 
-    for (let i = 0; i < ItemFromDB.length; i++) {
+    for (let i = ItemFromDB.length - 1; i >= 0; i--) {
         if (ItemFromDB[i].qte < 1) {
-            await localforage.removeItem('inventory', ItemFromDB[i])
+            await ItemFromDB.splice(i, 1)
         }
 
     }
+
+    await localforage.setItem('inventory', ItemFromDB)
 }
 
 
