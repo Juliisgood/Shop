@@ -18,15 +18,27 @@ async function FetchInventoryData() {
             if (storeData[i].id === ItemFromDB[j].id) {
                 const InventoryCard = document.createElement('div')
                 InventoryCard.classList = 'inventoryCard'
+
+
                 const InventoryImg = document.createElement('img')
                 InventoryImg.src = storeData[i].img
+
+                const InventoryInfo = document.createElement('div')
+                InventoryInfo.classList = 'inventoryInfo'
+
                 const InventoryTital = document.createElement('h4')
                 InventoryTital.textContent = storeData[i].name
+
+                const InventoryQte = document.createElement('h5')
+                InventoryQte.textContent = `Quantity ${ItemFromDB[j].qte}`
 
 
                 Inventory.append(InventoryCard)
                 InventoryCard.append(InventoryImg)
-                InventoryCard.append(InventoryTital)
+                InventoryCard.append(InventoryInfo)
+                
+                InventoryInfo.append(InventoryTital)
+                InventoryInfo.append(InventoryQte)
                 break
             } 
 
@@ -35,6 +47,17 @@ async function FetchInventoryData() {
     }
 }
 
+
+function InventoryClose() {
+    const Inventory = document.getElementById('inventory')
+    const inventoryClose = document.getElementById('inventoryClose')
+    inventoryClose.addEventListener('click', () => {
+        Inventory.style.display = 'none'
+
+    })
+}
+
+InventoryClose()
+
 FetchInventoryData()
 
-Inventory.append(InventoryCard)
