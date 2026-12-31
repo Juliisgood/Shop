@@ -145,8 +145,7 @@ function StoreClosefunc() {
 }
 
 
-
-async function BuyNow() {
+function BuyNow() {
     const cartBuy = document.createElement('button')
     cartBuy.id = 'cartBuy'
     cartBuy.textContent = 'Buy Now'
@@ -155,82 +154,57 @@ async function BuyNow() {
 
     StoreCart.append(cartBuy)
 
+    cartBuy.addEventListener('click', () => {
+        BuyNowItem()
+    })
+}
+
+async function BuyNowItem() {
 
 
-    cartBuy.addEventListener('click', async () => {
-        let inventory = await localforage.getItem('inventory') ?? []
+    let inventory = await localforage.getItem('inventory') ?? []
+    let totalPrice = 0
+    const money = await localforage.getItem('money') ?? 0
+
+    if (cart.length === 0) {
+        return
+    }
 
 
+    for (let i = 0; i < cart.length; i++) {
+        totalPrice += (cart[i].qte * cart[i].price)
+    }
+
+    if (money < totalPrice) {
+        return
+    }
 
 
-        for (let i = 0; i < cart.length; i++) {
+    for (let i = 0; i < cart.length; i++) {
 
-            let found = false
+        let found = false
 
-            const money = await localforage.getItem('money')
-            console.log(money)
-
-            let totalPrice = 0
-            for (let i = 0; i < cart.length; i++) {
-                totalPrice += (cart[i].qte * cart[i].price)
-               
+        for (let j = 0; j < inventory.length; j++) {
+            if (cart[i].id === inventory[j].id) {
+                found = true
+                break
             }
-
-            console.log(totalPrice)
-
-            if(money < totalPrice){
-                return
-            }
-
-            console.log(money - totalPrice + "this is money left")  
-
-            let NewMoney = money - totalPrice 
-
-            await localforage.setItem('money', NewMoney)
-
-            document.dispatchEvent(new Event("ItemBuyed"))
-
-
-
-            for (let j = 0; j < inventory.length; j++) {
-                if (cart[i].id === inventory[j].id) {
-                    inventory[j].qte += cart[i].qte
-                    found = true
-
-
-                }
-
-
-
-            }
-
-            if (found === false) {
-                inventory.push(cart[i])
-            }
-
         }
 
+        if (found === false) {
+            inventory.push(cart[i])
+        }
 
-        await localforage.setItem('inventory', inventory)
-
-        console.log(inventory)
-
-        cart = []
-        StoreCart.innerHTML = ''
-        StoreCardContainer.innerHTML = ''
-
-        StoreCart.append(cartBuy)
-
-        LoadItemCard()
-        addToCard()
+    }
 
 
-    })
+    let NewMoney = money - totalPrice
 
-    // console.assert.log('bu')
-    console.log('buy item')
+    await localforage.setItem('money', NewMoney)
+    await localforage.setItem('inventory', inventory)
+    document.dispatchEvent(new Event("ItemBuyed"))
 
-
+    cart = []
 
 
 }
