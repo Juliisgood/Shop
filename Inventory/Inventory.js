@@ -57,6 +57,18 @@ function InventoryClose() {
     })
 }
 
+
+function InventoryOpen() {
+    const Inventory = document.getElementById('inventory')
+    const lableBagpack = document.getElementById('lableBagpack')
+
+    lableBagpack.addEventListener('click', () => {
+        Inventory.style.display = 'grid'
+    })
+}
+
+InventoryOpen()
+
 InventoryClose()
 
 FetchInventoryData()

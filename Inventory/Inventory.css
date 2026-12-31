@@ -1,29 +1,29 @@
-#inventory{
+#inventory {
     background-color: rgb(255, 180, 180);
     height: 100vh;
     width: 100vw;
     position: absolute;
     top: 0px;
-    display: grid;
+    display: none;
     gap: 10px;
-     grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
-     padding: 50px;
+    grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
+    padding: 50px;
 }
 
 
-.inventoryCard{
+.inventoryCard {
     padding: 10px;
     height: 100px;
     background-color: whitesmoke;
     display: flex;
 }
 
-.inventoryCard img{
+.inventoryCard img {
     height: 100%;
 }
 
 
-.inventoryInfo{
+.inventoryInfo {
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -31,8 +31,8 @@
 
 
 
-#inventoryClose{
+#inventoryClose {
     height: max-content;
-    
+
     width: max-content;
 }
