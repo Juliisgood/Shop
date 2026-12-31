@@ -4,5 +4,20 @@
     width: 100vw;
     position: absolute;
     top: 0px;
-    
+    display: grid;
+    gap: 10px;
+     grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+     padding: 50px;
+}
+
+
+.inventoryCard{
+    padding: 10px;
+    height: 100px;
+    background-color: whitesmoke;
+    display: flex;
+}
+
+.inventoryCard img{
+    height: 100%;
 }

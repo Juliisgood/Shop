@@ -6,7 +6,7 @@ import storeData from "../store/storeData.js"
 
 
 const Inventory = document.getElementById('inventory')
-const InventoryCard = document.createElement('div')
+
 
 async function FetchInventoryData() {
     const ItemFromDB = await localforage.getItem('inventory')
@@ -16,12 +16,21 @@ async function FetchInventoryData() {
         for (let j = 0; j < ItemFromDB.length; j++) {
 
             if (storeData[i].id === ItemFromDB[j].id) {
-                console.log(storeData[i].img)
+                const InventoryCard = document.createElement('div')
+                InventoryCard.classList = 'inventoryCard'
+                const InventoryImg = document.createElement('img')
+                InventoryImg.src = storeData[i].img
+                const InventoryTital = document.createElement('h4')
+                InventoryTital.textContent = storeData[i].name
+
+
+                Inventory.append(InventoryCard)
+                InventoryCard.append(InventoryImg)
+                InventoryCard.append(InventoryTital)
                 break
             } 
 
         }
-
 
     }
 }
