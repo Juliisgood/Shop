@@ -149,13 +149,17 @@ function BuyNow() {
     const cartBuy = document.createElement('button')
     cartBuy.id = 'cartBuy'
     cartBuy.textContent = 'Buy Now'
+    const Store = document.getElementById('Store')
 
     const StoreCart = document.getElementById('StoreCart')
 
     StoreCart.append(cartBuy)
 
     cartBuy.addEventListener('click', () => {
+        cartBuy.disabled = true
         BuyNowItem()
+        cartBuy.disabled = false
+        Store.style.display = 'none'
     })
 }
 

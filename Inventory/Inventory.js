@@ -7,8 +7,14 @@ import storeData from "../store/storeData.js"
 
 const Inventory = document.getElementById('inventory')
 
+document.addEventListener('ItemBuyed', () =>{
+    FetchInventoryData()
+})
 
 async function FetchInventoryData() {
+
+    Inventory.textContent = ''
+
     const ItemFromDB = await localforage.getItem('inventory') ?? []
 
     for (let i = 0; i < storeData.length; i++) {
@@ -36,12 +42,25 @@ async function FetchInventoryData() {
                 Inventory.append(InventoryCard)
                 InventoryCard.append(InventoryImg)
                 InventoryCard.append(InventoryInfo)
-                
+
                 InventoryInfo.append(InventoryTital)
                 InventoryInfo.append(InventoryQte)
                 break
-            } 
+            }
 
+        }
+
+    }
+}
+
+
+async function removeItem() {
+
+    const ItemFromDB = await localforage.getItem('inventory') ?? []
+
+    for (let i = 0; i < ItemFromDB.length; i++) {
+        if (ItemFromDB[i].qte < 1) {
+            await localforage.removeItem('inventory', ItemFromDB[i])
         }
 
     }
@@ -67,9 +86,9 @@ function InventoryOpen() {
     })
 }
 
+
+removeItem()
 InventoryOpen()
-
 InventoryClose()
-
 FetchInventoryData()
 

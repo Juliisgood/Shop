@@ -95,8 +95,11 @@ async function MakeCoffie() {
 
         }
 
+        
+
+
         await localforage.setItem('coffie', coffie),
-        await localforage.setItem('inventory', inventory)
+            await localforage.setItem('inventory', inventory)
 
     })
 

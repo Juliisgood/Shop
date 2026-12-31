@@ -60,7 +60,7 @@ function SectionLoan() {
 
 
 async function OtherLoans() {
-    const getLoans = await localforage.getItem('loans')
+    const getLoans = await localforage.getItem('loans') ?? []
     const OtherLoan = document.getElementById('LoanList')
 
     OtherLoan.textContent = ''
