@@ -9,7 +9,7 @@ const Inventory = document.getElementById('inventory')
 
 
 async function FetchInventoryData() {
-    const ItemFromDB = await localforage.getItem('inventory')
+    const ItemFromDB = await localforage.getItem('inventory') ?? []
 
     for (let i = 0; i < storeData.length; i++) {
 

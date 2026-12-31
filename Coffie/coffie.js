@@ -63,7 +63,7 @@ async function MakeCoffie() {
         for (let i = 0; i < inventory.length; i++) {
             for (let j = 0; j < Coffierecipe.length; j++) {
                 if (Coffierecipe[j] === inventory[i].id) {
-                    if (inventory[i].qte >= CoffieQuantityValue.value) {
+                    if (inventory[j].qte >= quantity) {
                         found++
                     }
 
@@ -72,7 +72,7 @@ async function MakeCoffie() {
             }
         }
 
-        if (found <= Coffierecipe.length) {
+        if (found < Coffierecipe.length) {
             console.log('Not enough ingredients')
             return
         }
@@ -87,7 +87,7 @@ async function MakeCoffie() {
         for (let i = 0; i < Coffierecipe.length; i++) {
             for (let j = 0; j < inventory.length; j++) {
                 if (Coffierecipe[i] === inventory[j].id) {
-                    inventory[i].qte - + quantity
+                    inventory[i].qte -= quantity
                     break
                 }
 
@@ -104,9 +104,6 @@ async function MakeCoffie() {
 
     console.log('end coffie')
 
-    MakeCoffie.addEventListener('click', (event) => {
-        console.log(CoffieQuantityValue.value)
-    })
 }
 
 MakeCoffie()

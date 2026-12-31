@@ -227,6 +227,9 @@ async function BuyNow() {
 
     })
 
+    // console.assert.log('bu')
+    console.log('buy item')
+
 
 
 
