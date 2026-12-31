@@ -63,7 +63,6 @@ async function MakeCoffie() {
         for (let i = 0; i < inventory.length; i++) {
             for (let j = 0; j < Coffierecipe.length; j++) {
                 if (Coffierecipe[j] === inventory[i].id) {
-                    console.log(inventory[i].id + "Item found")
                     if (inventory[i].qte >= CoffieQuantityValue.value) {
                         found++
                     }
@@ -73,8 +72,9 @@ async function MakeCoffie() {
             }
         }
 
-        if(found <= Coffierecipe.length){
+        if (found <= Coffierecipe.length) {
             console.log('Not enough ingredients')
+            return
         }
 
 
@@ -82,7 +82,22 @@ async function MakeCoffie() {
 
         coffie += quantity
 
-        await localforage.setItem('coffie', coffie)
+
+
+        for (let i = 0; i < Coffierecipe.length; i++) {
+            for (let j = 0; j < inventory.length; j++) {
+                if (Coffierecipe[i] === inventory[j].id) {
+                    inventory[i].qte - + quantity
+                    break
+                }
+
+            }
+
+        }
+
+        await localforage.setItem('coffie', coffie),
+        await localforage.setItem('inventory', inventory)
+
     })
 
 
