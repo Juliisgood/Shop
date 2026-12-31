@@ -1,3 +1,5 @@
+/** @type {typeof import('localforage')} */
+const localforage = Reflect.get(window, 'localforage')
 import storeData from "./storeData.js"
 
 
@@ -68,8 +70,9 @@ function LoadItemCard() {
             let item;
             for (let j = 0; j < cart.length; j++) {
                 if (cart[j].id === storeData[i].id) {
+                    console.log(item = cart[j])
                     item = cart[j]
-                    break
+                    item.qte = qte
                 }
             }
 
@@ -90,17 +93,16 @@ function LoadItemCard() {
 
             for (let j = 0; j < cart.length; j++) {
                 if (cart[j].id === storeData[i].id) {
-                    item = cart[i]
-                    break
+                    item = cart[j]
                 }
 
             }
 
             item.qte = qte
 
-            
+            const price = document.getElementById('price-' + item.id)
 
-            cartCardPrice[i].textContent = storeData[i].price * qte
+            price.textContent = storeData[i].price * qte
             newItemQteMiddle.textContent = qte
         })
 
@@ -157,10 +159,43 @@ function BuyNow() {
 
 
 
-    cartBuy.addEventListener('click', () => {
-        const cartCardPrice = document.getElementsByClassName('cartCardPrice')
-        console.log(cartCardPrice[0].value)
-        // console.log(cartCardPrice)
+    cartBuy.addEventListener('click', async () => {
+        let inventory  = await localforage.getItem('inventory') ?? []
+
+        for (let i = 0; i < cart.length; i++) {
+
+            let found = false
+
+            for (let j = 0; j < inventory.length; j++) {
+                if(cart[i].id === inventory[j].id){
+                    inventory[j].qte += cart[i].qte
+                    found = true
+                    
+                }
+                
+            }
+
+            if(found === false){
+                inventory.push(cart[i])
+            }
+            
+        }
+
+
+        await localforage.setItem('inventory', inventory)
+
+        console.log(inventory)
+
+        cart = []
+        StoreCart.innerHTML = ''
+        StoreCardContainer.innerHTML = ''
+
+        StoreCart.append(cartBuy)
+
+        LoadItemCard()
+        addToCard()
+
+        
     })
 
 
@@ -189,7 +224,7 @@ function addToCard() {
             const cartCardPrice = document.createElement('p')
 
             cartCardPrice.classList = 'cartCardPrice'
-            cartCardPrice.id = 'price' + storeData[i].id
+            cartCardPrice.id = 'price-' + storeData[i].id
 
 
             cartCardImg.src = storeData[i].img
