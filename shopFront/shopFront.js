@@ -29,4 +29,10 @@ document.addEventListener('LoanTaken', (event) => {
     console.log('added')
 })
 
+
+document.addEventListener('ItemBuyed', () => {
+    money()
+    console.log('Item buyed')
+})
+
 money()

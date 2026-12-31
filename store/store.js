@@ -146,7 +146,7 @@ function StoreClosefunc() {
 
 
 
-function BuyNow() {
+async function BuyNow() {
     const cartBuy = document.createElement('button')
     cartBuy.id = 'cartBuy'
     cartBuy.textContent = 'Buy Now'
@@ -167,14 +167,28 @@ function BuyNow() {
 
             let found = false
 
+            const money = await localforage.getItem('money')
+            console.log(money)
 
             let totalPrice = 0
             for (let i = 0; i < cart.length; i++) {
                 totalPrice += (cart[i].qte * cart[i].price)
-                console.log(totalPrice)
+               
             }
 
             console.log(totalPrice)
+
+            if(money < totalPrice){
+                return
+            }
+
+            console.log(money - totalPrice + "this is money left")  
+
+            let NewMoney = money - totalPrice 
+
+            await localforage.setItem('money', NewMoney)
+
+            document.dispatchEvent(new Event("ItemBuyed"))
 
 
 
