@@ -47,15 +47,13 @@ async function MakeCoffie() {
     console.log('made coffie')
     const MakeCoffie = document.getElementById('MakeCoffie')
     const CoffieQuantityValue = document.getElementById('CoffieQuantityValue')
-
-
+    const machineCoffieBox = document.getElementById('machineCoffieBox')
 
     const Coffierecipe = [3, 5, 6]
 
-
-
     MakeCoffie.addEventListener('click', async () => {
         const inventory = await localforage.getItem('inventory')
+        machineCoffieBox.style.display = 'none'
         const quantity = Number(CoffieQuantityValue.value)
         let found = 0
 
