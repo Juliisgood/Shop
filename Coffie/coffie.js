@@ -48,30 +48,41 @@ async function MakeCoffie() {
     const MakeCoffie = document.getElementById('MakeCoffie')
     const CoffieQuantityValue = document.getElementById('CoffieQuantityValue')
 
-    const inventory = await localforage.getItem('inventory')
+
 
     const Coffierecipe = [3, 5, 6]
 
 
-    MakeCoffie.addEventListener('click', () => {
+
+    MakeCoffie.addEventListener('click', async () => {
+        const inventory = await localforage.getItem('inventory')
+        const quantity = Number(CoffieQuantityValue.value)
+        let found = 0
+
+
         for (let i = 0; i < inventory.length; i++) {
             for (let j = 0; j < Coffierecipe.length; j++) {
                 if (Coffierecipe[j] === inventory[i].id) {
                     console.log(inventory[i].id + "Item found")
                     if (inventory[i].qte >= CoffieQuantityValue.value) {
-                        console.log('Qte Matched' + " " + "Coffie made")
-                    }else{
-                        console.log('Qte not matched' + " " + "Coffie not made")
+                        found++
                     }
 
-                    break
-                } else {
-                    console.log('Item not found')
                 }
-
 
             }
         }
+
+        if(found <= Coffierecipe.length){
+            console.log('Not enough ingredients')
+        }
+
+
+        let coffie = await localforage.getItem('coffie') ?? 0
+
+        coffie += quantity
+
+        await localforage.setItem('coffie', coffie)
     })
 
 
