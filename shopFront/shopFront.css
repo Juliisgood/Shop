@@ -12,8 +12,8 @@
 
 #lableStore,
 #lableBagpack {
-    background-color: orange;
-    height: 30px;
+    background-color: #df7126;
+    /* height: 30px; */
     width: 100px;
     position: absolute;
     top: 0px;
@@ -23,6 +23,7 @@
     align-items: center;
     cursor: pointer;
     transition: 250ms;
+    padding: 5px;
 }
 
 #lableBank {
@@ -41,7 +42,7 @@
 }
 
 #lableBagpack {
-    background-color: rgb(132, 255, 83);
+    background-color: #6abe30;
     left: 220px;
 }
 
@@ -51,6 +52,11 @@
 
 #lableBagpack:hover {
     transform: scale(1.1);
+}
+
+#lableStore img{
+    /* height: 100%; */
+    width: 100%;
 }
 
 
