@@ -5,7 +5,7 @@ const localforage = Reflect.get(window, 'localforage')
 import storeData from "../store/storeData.js"
 
 
-const Inventory = document.getElementById('inventory')
+const Inventory = document.getElementById('inventory-box')
 
 document.addEventListener('ItemBuyed',  () =>{
     FetchInventoryData()

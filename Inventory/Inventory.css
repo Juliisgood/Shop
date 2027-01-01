@@ -1,13 +1,19 @@
-#inventory {
+#inventory{
     background-color: rgb(255, 180, 180);
     height: 100vh;
     width: 100vw;
     position: absolute;
     top: 0px;
     display: none;
+}
+
+
+#inventory-box {
+    display: grid;
     gap: 10px;
     grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
     padding: 50px;
+    height: 100vh;
 }
 
 
@@ -33,6 +39,8 @@
 
 #inventoryClose {
     height: max-content;
-
     width: max-content;
+    margin: 50px 0px 0px 50px;
+    background-color: red;
+    padding: 10px;
 }
