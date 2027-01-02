@@ -7,7 +7,9 @@ let typed
 const NPC = document.getElementById('NPC')
 
 function LoadNPC() {
+    NPC.style.display = 'flex'
     const NPCImage = document.createElement('img')
+    
     NPCImage.src = NPCData[NPCLevel].img
     NPC.append(NPCImage)
     LoadDialogue(0)
@@ -83,10 +85,10 @@ function Idle() {
 
     TimerUI.style.display = 'block'
 
-    TimerUIText.textContent = `Next order comming in ${count}`
+    TimerUIText.textContent = `Next order in ${count}`
 
     const timer = setInterval(() => {
-        TimerUIText.textContent = `Next order comming in ${count}`
+        TimerUIText.textContent = `Next order in ${count}`
         count--
         console.log('New customer comming it' + count)
     }, 1000)

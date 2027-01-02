@@ -1,8 +1,9 @@
 
+
 const NPCData = [
     {
         orderNumber:'#Order: 1',
-        name: 'altaf',
+        name: 'Jeff',
         order: ['coffie'],
         img: '../assest/NPC/shop-NPC-1.png',
         dialogue: [
@@ -35,7 +36,7 @@ const NPCData = [
             },
 
             {
-                say: 'FUCKkK YOU.',
+                say: 'F[]k Y[]U.',
                 action:'leave',
             },
 
@@ -53,16 +54,17 @@ const NPCData = [
     },
 
    {
-        name: 'altaf',
+        name: 'Smoke',
         order: ['pizza', 'burger'],
-        img: '../assest/NPC/shop-NPC-1.png',
+        img: '../assest/NPC/Shop-NPC-Smoke.png',
         dialogue: [
             {
-                say: 'hey elon musk',
+                say: 'Yo, This is a big smoke Talking, Pack the SH:T up',
                 replies: [
-                    ['Is shakespeare really dead?', 1],
-                    ['What do you want', 2],
-                    ['Get off creap', 3],
+                    ['Whare is CJ? (Question)', 1],
+                    ['Are you kidding, me? (Question)', 2],
+                    ['What? (Order)', 2],
+                    ['No. [Respect++] (Leave)', 3],
                 ],
             },
 
