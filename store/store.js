@@ -84,8 +84,14 @@ function LoadItemCard() {
 
         newItemQteLeft.addEventListener('click', (event) => {
 
+            const cartCard = document.getElementById('cartCards')
+
             if (qte > 1) {
                 qte = qte - 1
+            } else {
+                newItemQte.style.display = 'none'
+                newItemCartButton.style.display = 'block'
+                cartCard.remove()
             }
 
             let item;
