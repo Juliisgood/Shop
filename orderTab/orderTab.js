@@ -61,43 +61,71 @@ function tabDrag() {
 
 
 function orders() {
-    document.addEventListener('OrderTaken', (event) => {
+    document.addEventListener('OrderTaken', async (event) => {
         console.log(NPCData[NPCLevel])
 
         const orderTabContent = document.getElementById('orderTabContent')
-        
+
+
+
 
         const orderCard = document.createElement('div')
         orderCard.id = 'orderTabContentCard'
 
         const NPCName = document.createElement('h5')
         NPCName.id = 'orderTabContentCardTitle'
-        
+
         const orderTabContentCardP = document.createElement('p')
         orderTabContentCardP.id = 'orderTabContentCardP'
 
         const orderNumber = document.createElement('h4')
 
-    
+
         orderTabContent.append(orderCard)
         orderCard.append(orderNumber)
         orderCard.append(NPCName)
         orderCard.append(orderTabContentCardP)
-        
-        
+
+
 
         NPCName.textContent = "Name:" + '';
         NPCName.textContent += NPCData[NPCLevel].name
         orderNumber.textContent = NPCData[NPCLevel].orderNumber
 
+
+        let OrderCount = 0
+
         for (let i = 0; i < NPCData[NPCLevel].order.length; i++) {
             const orderItems = document.createElement('li')
             orderCard.append(orderItems)
-            orderItems.textContent = NPCData[NPCLevel].order[i]
+            orderItems.textContent = ` ${NPCData[NPCLevel].order[i]} x 0`
+            orderItems.style.color = 'red'
+
+
+            const item = await localforage.getItem(NPCData[NPCLevel].order[i])
+
+            if (item > 0) {
+                console.log('got the ' + NPCData[NPCLevel].order[i] + item)
+                orderItems.style.color = 'green'
+                orderItems.textContent = `${NPCData[NPCLevel].order[i]} x ${item}`
+                OrderCount += 1
+                console.log('Found it' + OrderCount)
+            }
+        }
+
+
+
+        if (OrderCount === NPCData[NPCLevel].order.length) {
+            const OrderOption = document.getElementById('OrderOption')
+            OrderOption.style.display = 'flex'
+
         }
 
         console.log(NPCData[NPCLevel].name)
-        
+
+
+
+
     })
 }
 

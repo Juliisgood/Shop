@@ -3,7 +3,7 @@ const NPCData = [
     {
         orderNumber:'#Order: 1',
         name: 'altaf',
-        order: ['burger', 'james'],
+        order: ['coffie'],
         img: '../assest/NPC/shop-NPC-1.png',
         dialogue: [
             {
