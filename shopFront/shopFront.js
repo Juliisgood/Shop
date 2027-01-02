@@ -36,3 +36,14 @@ document.addEventListener('ItemBuyed', () => {
 })
 
 money()
+
+
+function CloseError() {
+    const ErrorLogClose = document.getElementById('ErrorLogClose')
+    const ErrorLog = document.getElementById('ErrorLog')
+    ErrorLogClose.addEventListener('click', () => {
+        ErrorLog.style.display = 'none'
+    })
+}
+
+CloseError()

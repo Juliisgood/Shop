@@ -184,7 +184,9 @@ async function BuyNowItem() {
 
     if (money < totalPrice) {
         ErrorLog.style.display = 'block'
-        ErrorLog.textConte = `Don't have enough money - Take a Loan`
+        const ErrorLogText = document.createElement('p')
+        ErrorLogText.textContent = `Don't have enough money - Take a Loan`
+        ErrorLog.append(ErrorLogText)
         return
     }
 
