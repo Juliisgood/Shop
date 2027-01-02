@@ -166,6 +166,9 @@ function BuyNow() {
 async function BuyNowItem() {
 
 
+    const ErrorLog = document.getElementById('ErrorLog')
+
+
     let inventory = await localforage.getItem('inventory') ?? []
     let totalPrice = 0
     const money = await localforage.getItem('money') ?? 0
@@ -180,6 +183,8 @@ async function BuyNowItem() {
     }
 
     if (money < totalPrice) {
+        ErrorLog.style.display = 'block'
+        ErrorLog.textConte = `Don't have enough money - Take a Loan`
         return
     }
 

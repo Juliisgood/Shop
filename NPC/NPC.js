@@ -9,6 +9,7 @@ const NPC = document.getElementById('NPC')
 function LoadNPC() {
     NPC.style.display = 'flex'
     const NPCImage = document.createElement('img')
+    NPCImage.draggable = false
     
     NPCImage.src = NPCData[NPCLevel].img
     NPC.append(NPCImage)
@@ -95,6 +96,7 @@ function Idle() {
 
     setTimeout(() => {
         TimerUIText.remove()
+
         clearInterval(timer)
         NextOrder()
     }, 6000)

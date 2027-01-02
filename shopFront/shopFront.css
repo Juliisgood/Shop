@@ -98,3 +98,14 @@
     padding: 10px;
     color: green;
 }
+
+
+
+#ErrorLog{
+    background-color: rgb(255, 182, 182);
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    padding: 20px;
+    display: none;
+}

@@ -55,22 +55,22 @@ const NPCData = [
 
    {
         name: 'Smoke',
-        order: ['pizza', 'burger'],
+        order: ['pizza'],
         img: '../assest/NPC/Shop-NPC-Smoke.png',
         dialogue: [
             {
                 say: 'Yo, This is a big smoke Talking, Pack the SH:T up',
                 replies: [
                     ['Whare is CJ? (Question)', 1],
-                    ['Are you kidding, me? (Question)', 2],
-                    ['What? (Order)', 2],
+                    ['Are you kidding, me? (Question)', 1],
+                    ['What? (Order)', 1],
                     ['No. [Respect++] (Leave)', 3],
                 ],
             },
 
 
             {
-                say: 'Who cares, I can be shakespeare of yous nights!',
+                say: 'Forgat about it, give me a pizza',
                 replies: [
                     ['No thanks', 3],
                     ['What do want', 2],

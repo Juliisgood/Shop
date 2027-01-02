@@ -99,7 +99,8 @@ async function MakeCoffie() {
         await localforage.setItem('coffie', coffie),
             await localforage.setItem('inventory', inventory)
 
-        document.dispatchEvent(new Event("CreatedCoffie"))
+         document.dispatchEvent(new Event("CreatedCoffie"))
+        console.log('sendin order')
 
     })
 
