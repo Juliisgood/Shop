@@ -70,8 +70,19 @@ async function MakeCoffie() {
             }
         }
 
+        const ErrorLog = document.getElementById('ErrorLog')
+
         if (found < Coffierecipe.length) {
-            console.log('Not enough ingredients')
+            ErrorLog.textContent = ''
+            ErrorLog.style.display = 'block'
+            const ErrorLogText = document.createElement('p')
+            ErrorLogText.textContent = `Don't have enough ingredient - Buy some from the store`
+            ErrorLog.append(ErrorLogText)
+
+
+            setTimeout(() => {
+                 ErrorLog.style.display = 'none'
+            }, 5000)
             return
         }
 
@@ -99,7 +110,7 @@ async function MakeCoffie() {
         await localforage.setItem('coffie', coffie),
             await localforage.setItem('inventory', inventory)
 
-         document.dispatchEvent(new Event("CreatedCoffie"))
+        document.dispatchEvent(new Event("CreatedCoffie"))
         console.log('sendin order')
 
     })

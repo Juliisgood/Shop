@@ -60,10 +60,6 @@ function LoadItemCard() {
         // added content into Qte html
 
 
-
-
-
-
         newItemQteRight.addEventListener('click', (event) => {
             qte++
 
